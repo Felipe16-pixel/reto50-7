@@ -1,0 +1,10 @@
+{
+  "name": "reto50-7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web oficial de RETO50/7 (HTML, CSS y JavaScript estáticos, sin paso de compilación).",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "start": "npx --yes serve ."
+  }
+}

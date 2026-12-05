@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RETO50/7 | 50 kilómetros. 7 horas. Una sola meta.</title>
+<meta name="description" content="RETO50/7: desafío de resistencia de 50 kilómetros en máximo 7 horas, el 27 de diciembre de 2026 en Norte de Santander, Colombia.">
+<meta name="theme-color" content="#080808">
+<meta property="og:title" content="RETO50/7"><meta property="og:description" content="50 kilómetros. 7 horas. Una sola meta."><meta property="og:type" content="website"><meta property="og:image" content="https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=1200&q=70">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preload" as="image" href="https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=2000&q=70">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bebas-neue.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-variable.woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css"></head><body>
+<div id="prog"></div><div id="km" aria-hidden="true">KM <b id="kmv">0</b> / 50</div><button id="top" aria-label="Volver arriba">↑</button>
+<header class="nav" id="nav"><a class="logo" href="#inicio" aria-label="RETO50/7 inicio">RETO50<span>/</span>7</a>
+<nav id="menu" aria-label="Principal"><a href="#reto">El reto</a><a href="#envivo" class="lv" id="nlv"><i></i>En vivo</a><a href="#ritmo">Tu ritmo</a><a href="#recorrido">Recorrido</a><a href="#experiencia">Experiencia</a><a href="#patrocinadores">Patrocinadores</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav>
+<button class="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></header>
+<main>
+
+<!-- A · HERO -->
+<section id="inicio" class="hero">
+<img class="hero-img" id="heroimg" src="https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=2000&q=70" alt="Corredor en una cresta de montaña durante una prueba de resistencia" fetchpriority="high" decoding="async">
+<div class="hero-ov"></div>
+<div class="wrap hero-in">
+<p class="eyebrow"><b></b>27 de diciembre de 2026 · Norte de Santander, Colombia</p>
+<h1>RETO50<span>/</span>7</h1>
+<p class="lema">50 kilómetros.<br>7 horas.<br><em>Una sola meta.</em></p>
+<p class="lead">Un desafío de resistencia que pone a prueba los límites físicos y mentales, conectando a deportistas a través de una experiencia de esfuerzo, disciplina y superación.</p>
+<div class="cta"><a class="btn" href="#reto">Conoce el reto <i>→</i></a><a class="btn ghost" href="#patrocinadores">Nuestros patrocinadores</a></div>
+</div>
+<div class="sbar"><div class="wrap"><span><b>50</b>KM</span><span><b>7</b>HORAS</span><span><b>5</b>PUNTOS DE CONTROL</span><a class="scr" href="#reto" aria-label="Bajar"><span>Descubre</span><i></i></a></div></div>
+</section>
+
+<!-- EL RETO -->
+<section id="reto" class="sec"><div class="wrap two">
+<div><p class="eyebrow rv">Sobre el reto</p><h2 class="rv">Cincuenta kilómetros no se corren de golpe.</h2>
+<p class="rv">RETO50/7 es un desafío deportivo: recorrer 50 kilómetros en un máximo de 7 horas, con puntos de control durante el trayecto. Se corre solo contra el reloj y contra uno mismo, pero se llega acompañado.</p>
+<p class="rv">Detrás de cada kilómetro hay meses de entrenamiento, madrugadas y una comunidad que empuja. Ese es el valor que queremos mostrar: el deporte como disciplina personal y como encuentro entre quienes comparten la misma meta.</p>
+<p class="pend rv">[Pendiente: texto oficial sobre el origen del reto]</p></div>
+<div class="ph-img rv" style="--d:.15s"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=70" alt="Siluetas de corredores al amanecer" loading="lazy"></div>
+</div></section>
+
+<!-- B · NÚMEROS -->
+<section id="numeros" class="sec num"><div class="wrap grid4">
+<div class="n rv"><b data-to="50">50</b><small>KM</small><p>Distancia del desafío</p></div>
+<div class="n rv" style="--d:.08s"><b data-to="7" data-pad="2">07</b><small>HORAS</small><p>Tiempo máximo establecido</p></div>
+<div class="n rv" style="--d:.16s"><b data-to="5">5</b><small>PUNTOS DE CONTROL</small><p>Incluida la llegada</p></div>
+<div class="n rv" style="--d:.24s"><b data-to="27">27</b><small>DICIEMBRE</small><p>Fecha del evento · 2026</p></div>
+</div>
+<div class="wrap cnt" id="cuenta" aria-live="off"></div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<!-- C · EN VIVO -->
+<section id="envivo" class="sec"><div class="wrap">
+<p class="eyebrow rv">Síguenos en vivo</p><h2 class="rv">El avance del reto, minuto a minuto.</h2>
+<span class="chip wait rv" id="lvb"><i></i><span id="lvt">Pendiente de activación</span></span>
+<div class="lvg rv">
+<div class="lvmap" id="lvmap"><div><span class="chip wait" style="margin:0"><i></i>Pendiente de activación</span><b>Mapa de seguimiento</b><p>Aquí se mostrará la ubicación de los participantes cuando se integre el sistema de seguimiento.</p></div></div>
+<div class="lvside">
+<div><span class="lbl">Participantes</span><strong>—</strong></div>
+<div><span class="lbl">Kilómetros recorridos</span><strong>—</strong></div>
+<div><span class="lbl">Estado del desafío</span><strong class="sm" id="lvst">Pendiente de activación</strong></div>
+<div><span class="lbl">Progreso general</span><strong>—</strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso general: sin datos"></div></div>
+</div></div>
+<div class="vid rv" id="vid"></div><div class="soc" id="soc"></div>
+<p class="note">Los datos de seguimiento (GPS, kilómetros, progreso) no se simulan: se activarán cuando exista una integración real. La transmisión en video se conecta con <code>CONFIG.envivo</code> y el mapa de seguimiento con <code>CONFIG.seguimientoUrl</code>.</p>
+</div></section>
+
+<!-- D · TU RITMO -->
+<section id="ritmo" class="sec alt"><div class="wrap">
+<p class="eyebrow rv">Tu ritmo</p><h2 class="rv">¿A qué ritmo llegas a la meta?</h2>
+<p class="sub rv">Mueve el control para elegir tu tiempo objetivo. El límite del reto es de 7 horas.</p>
+<div class="calc rv"><div><span class="lbl">Tiempo objetivo</span><div class="big" id="ct">7:00<small>H</small></div>
+<input type="range" id="cr" min="240" max="420" step="5" value="420" aria-label="Tiempo objetivo en minutos">
+<div class="row"><div><span class="lbl">Ritmo</span><b id="cp">8:24 /km</b></div><div><span class="lbl">Velocidad</span><b id="cv">7.1 km/h</b></div></div>
+<p class="sub" id="cm" style="margin:0"></p></div>
+<div><span class="lbl">Parciales estimados · ritmo constante</span><ul class="spl" id="cs"></ul></div></div>
+<div class="pil">
+<article class="pc rv"><img src="https://images.unsplash.com/photo-1711466093648-1adfe1664678?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>01</em><h3>Preparación física</h3><p>Semanas de kilómetros acumulados antes de pararse en la línea de salida.</p></article>
+<article class="pc rv" style="--d:.07s"><img src="https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>02</em><h3>Resistencia mental</h3><p>Siete horas para sostener el ritmo cuando el cuerpo pide parar.</p></article>
+<article class="pc rv" style="--d:.14s"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>03</em><h3>Disciplina</h3><p>Madrugadas y constancia: el trabajo que nadie ve antes del reto.</p></article>
+<article class="pc rv" style="--d:.21s"><img src="https://images.unsplash.com/photo-1760315972424-1637530daead?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>04</em><h3>Trabajo en equipo</h3><p>Corredores, familias y voluntarios moviéndose por la misma causa.</p></article>
+<article class="pc rv" style="--d:.28s"><img src="https://images.unsplash.com/photo-1712955685153-1b9c8edd071f?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>05</em><h3>Superación personal</h3><p>Cruzar la meta contra lo que uno creía posible al empezar.</p></article>
+</div></div></section>
+
+<!-- E · RECORRIDO -->
+<section id="recorrido" class="sec"><div class="wrap">
+<p class="eyebrow rv">El recorrido</p><h2 class="rv">De Los Acacios a Plazuela Almeida</h2>
+<p class="sub rv">Cinco puntos de control. Toca uno para verlo en el mapa. El mapa muestra únicamente los puntos confirmados; el trazado oficial se cargará cuando esté disponible el archivo GPX.</p>
+<div class="rec rv"><div id="mapa" role="img" aria-label="Mapa de puntos de control"></div><ol class="pts" id="pts"></ol></div>
+</div></section>
+
+<!-- F · EXPERIENCIA -->
+<section id="experiencia" class="sec alt"><div class="wrap">
+<p class="eyebrow rv">Experiencia del evento</p><h2 class="rv">Lo que se siente en la ruta.</h2>
+<article class="ed"><div class="ph-img rv"><img src="https://images.unsplash.com/photo-1711466093648-1adfe1664678?auto=format&fit=crop&w=900&q=70" alt="Corredor en un sendero entre árboles" loading="lazy"></div><div class="rv"><span class="num2">01</span><h3>Resistencia</h3><p>Siete horas para sostener el ritmo cuando el cuerpo pide parar. Se corre solo contra el reloj y contra uno mismo.</p></div></article>
+<article class="ed"><div class="ph-img rv"><img src="https://images.unsplash.com/photo-1760315972424-1637530daead?auto=format&fit=crop&w=900&q=70" alt="Grupo de corredores en una carrera" loading="lazy"></div><div class="rv"><span class="num2">02</span><h3>Comunidad</h3><p>Corredores, familias y voluntarios moviéndose por la misma causa. Se corre solo, pero se llega acompañado.</p></div></article>
+<article class="ed"><div class="ph-img rv"><img src="https://images.unsplash.com/photo-1712955685153-1b9c8edd071f?auto=format&fit=crop&w=900&q=70" alt="Corredor sobre una colina al atardecer" loading="lazy"></div><div class="rv"><span class="num2">03</span><h3>Superación</h3><p>Cruzar la meta contra lo que uno creía posible al empezar. Esa es la verdadera línea de llegada.</p></div></article>
+</div></section>
+
+<!-- G · PATROCINADORES -->
+<section id="patrocinadores" class="sec"><div class="wrap">
+<p class="eyebrow rv">Patrocinadores y aliados</p><h2 class="rv">Súmate a la meta.</h2>
+<p class="sub rv">Buscamos empresas que quieran apoyar el evento. Los logos de quienes confirmen su alianza aparecerán aquí; los espacios punteados están disponibles.</p>
+<div id="spons"></div>
+<div class="cta-band rv"><h3>¿Quieres que tu marca cruce la meta con nosotros?</h3><a class="btn" href="#contacto" data-tab="patrocinador">Quiero ser patrocinador <i>→</i></a></div>
+</div></section>
+
+<!-- H · GALERÍA -->
+<section id="galeria" class="sec alt"><div class="wrap">
+<p class="eyebrow rv">Galería</p><h2 class="rv">Lo que se vive en la ruta.</h2>
+<div class="fil rv" id="fil" role="group" aria-label="Filtrar fotografías"></div>
+<div class="gal" id="gal"></div>
+<div class="qr rv" id="fotos"><div class="qrb off" id="qrb">Código QR<br>próximamente</div><div><p class="eyebrow">Participantes</p><h3>Tu experiencia también cuenta</h3><p>Durante el evento, escanea el código QR y sube tus fotografías desde el celular. Las revisamos antes de publicarlas en la galería.</p><a class="btn" id="qrbtn" href="#fotos" aria-disabled="true">Subida de fotos · pendiente de activación</a></div></div>
+</div></section>
+
+<!-- I · CONTACTO -->
+<section id="contacto" class="sec"><div class="wrap">
+<p class="eyebrow rv">Contacto</p><h2 class="rv">Hablemos.</h2>
+<div class="two"><div class="info rv" id="info"></div>
+<div class="rv"><div class="tabs" role="tablist"><button type="button" class="on" data-tab="general">Contacto general</button><button type="button" data-tab="patrocinador">Patrocinadores</button></div>
+<form id="fc" novalidate><input type="hidden" name="tipo" value="general"><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Nombre<input name="nombre" autocomplete="name" required></label><label class="emp">Empresa<input name="empresa" autocomplete="organization"></label>
+<label>Correo<input type="email" name="correo" autocomplete="email" required></label><label>Teléfono (opcional)<input name="telefono" autocomplete="tel"></label>
+<label>Mensaje<textarea name="mensaje" rows="4" required maxlength="600"></textarea><span class="cc" id="cc">0 / 600</span></label>
+<button class="btn" type="submit">Enviar mensaje <i>→</i></button><p class="msg" id="fm" role="status"></p></form></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span class="ft-logo" aria-label="RETO50/7">RETO50<span>/</span>7</span>
+<div class="ft">
+<div><span class="big2">Gracias por<br>sumarte a la meta.</span></div>
+<div><h4>Evento</h4><p>27 de diciembre de 2026</p><p>Norte de Santander, Colombia</p><p>50 km · 7 horas</p></div>
+<div><h4>Síguenos</h4><div id="fsoc"></div></div>
+<div><h4>Patrocinadores</h4><div id="fsp"></div><a href="#patrocinadores">Ser patrocinador →</a></div>
+</div>
+<p class="cr">© 2026 RETO50/7 · 50 kilómetros. 7 horas. Una sola meta.<br>Fotografías de referencia: Brian Erickson, Deon Collison, Venti Views, Mike Cox, Fitsum Admasu y Miguel A Amutio, vía Unsplash. Se reemplazarán por fotografías oficiales del evento.</p>
+</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotografías"><button class="x" aria-label="Cerrar">✕</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><button class="nx" aria-label="Siguiente">›</button><p></p></div>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/app.js"></script></body></html>
