@@ -194,3 +194,12 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,7vw,6rem) 0 5rem;back
 @media(max-width:960px){.tier.main .logos{grid-template-columns:1fr 1fr}.tier.main .lg:first-child{grid-column:auto}}
 .lg:not(.vacio){background:#000}
 .tier.main .lg:not(.vacio) img{object-fit:contain}.tier.main .lg:first-child img{object-fit:cover}
+
+/* plan de carrera */
+.plan-wrap{overflow-x:auto;margin:clamp(1.6rem,3vw,2.4rem) 0 clamp(3rem,6vw,5rem)}
+.plan{width:100%;min-width:640px;border-collapse:collapse;text-align:left}
+.plan thead th{font:800 .85rem var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.plan td,.plan tbody th{padding:1.15rem 1rem;border-bottom:1px solid var(--line);font-weight:500}
+.plan tbody th{font:800 1.25rem var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+.plan tr:last-child td,.plan tr:last-child th{border-bottom:0}
+.plan td:last-child{color:var(--acc);font:800 1.25rem var(--s);letter-spacing:.04em}

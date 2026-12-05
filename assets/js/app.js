@@ -69,14 +69,6 @@ else if(isDay){lvb.className='chip wait rv in';lvt.textContent='Día del reto ·
 else if(after){lvb.className='chip rv in';lvt.textContent='Evento finalizado'}
 else{lvt.textContent=active?'Próximamente · 27 dic':'Pendiente de activación'}
 
-/* calculadora de ritmo */
-const cr=$('#cr');
-function calc(){const m=+cr.value,pace=m/50,pm=Math.floor(pace),ps=Math.round((pace-pm)*60);
- $('#ct').innerHTML=`${Math.floor(m/60)}:${f2(m%60)}<small>H</small>`;
- $('#cp').textContent=`${ps===60?pm+1:pm}:${f2(ps===60?0:ps)} /km`;$('#cv').textContent=(50/(m/60)).toFixed(1)+' km/h';
- $('#cm').textContent=m>=420?'Es el ritmo mínimo para entrar en el tiempo máximo: no puedes pasar de aquí.':m>=360?'Ritmo sostenible para muchos corredores con buena base.':m>=300?'Ritmo exigente: requiere un entrenamiento específico.':'Ritmo de élite aficionado.';
- $('#cs').innerHTML=[10,20,30,40,50].map(k=>{const t=Math.round(pace*k);return`<li><span>${k} km</span><i style="--w:${k*2}%"></i><em>${Math.floor(t/60)}:${f2(t%60)} h</em></li>`}).join('')}
-cr.addEventListener('input',calc);calc();
 
 /* recorrido: tarjetas + mapa */
 const ol=$('#pts');

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/css/styles.css"></head><body>
 <div id="prog"></div><div id="km" aria-hidden="true">KM <b id="kmv">0</b> / 50</div><button id="top" aria-label="Volver arriba">↑</button>
 <header class="nav" id="nav"><a class="logo" href="#inicio" aria-label="RETO50/7 inicio">RETO50<span>/</span>7</a>
-<nav id="menu" aria-label="Principal"><a href="#reto">El reto</a><a href="#envivo" class="lv" id="nlv"><i></i>En vivo</a><a href="#ritmo">Tu ritmo</a><a href="#recorrido">Recorrido</a><a href="#experiencia">Experiencia</a><a href="#patrocinadores">Patrocinadores</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav>
+<nav id="menu" aria-label="Principal"><a href="#reto">El reto</a><a href="#envivo" class="lv" id="nlv"><i></i>En vivo</a><a href="#ritmo">Plan de carrera</a><a href="#recorrido">Recorrido</a><a href="#experiencia">Experiencia</a><a href="#patrocinadores">Patrocinadores</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav>
 <button class="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></header>
 <main>
 
@@ -31,10 +31,11 @@
 
 <!-- EL RETO -->
 <section id="reto" class="sec"><div class="wrap two">
-<div><p class="eyebrow rv">Sobre el reto</p><h2 class="rv">Cincuenta kilómetros no se corren de golpe.</h2>
-<p class="rv">RETO50/7 es un desafío deportivo: recorrer 50 kilómetros en un máximo de 7 horas, con puntos de control durante el trayecto. Se corre solo contra el reloj y contra uno mismo, pero se llega acompañado.</p>
-<p class="rv">Detrás de cada kilómetro hay meses de entrenamiento, madrugadas y una comunidad que empuja. Ese es el valor que queremos mostrar: el deporte como disciplina personal y como encuentro entre quienes comparten la misma meta.</p>
-<p class="pend rv">[Pendiente: texto oficial sobre el origen del reto]</p></div>
+<div><p class="eyebrow rv">Sobre el reto</p><h2 class="rv">Todo comienza en la mente. Trasciende a través del cuerpo.</h2>
+<p class="rv">No se trata solamente de correr 50 kilómetros, sino de demostrarte de qué estás hecho.</p>
+<p class="rv">La mente y el cuerpo no tienen límites cuando el corazón tiene un propósito. Somos la obra maestra de DIOS, llamados a superarnos, trascender y descubrir que siempre podemos llegar un poco más lejos.</p>
+<p class="rv">Que cada kilómetro sea una prueba de fe, fortaleza y determinación.</p>
+<p class="rv"><strong>¡Disfruta el reto, porque lo verdaderamente grande no es llegar a la meta, sino en quién te conviertes durante el camino!</strong></p></div>
 <div class="ph-img rv" style="--d:.15s"><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=70" alt="Siluetas de corredores al amanecer" loading="lazy"></div>
 </div></section>
 
@@ -64,15 +65,19 @@
 <p class="note">Los datos de seguimiento (GPS, kilómetros, progreso) no se simulan: se activarán cuando exista una integración real. La transmisión en video se conecta con <code>CONFIG.envivo</code> y el mapa de seguimiento con <code>CONFIG.seguimientoUrl</code>.</p>
 </div></section>
 
-<!-- D · TU RITMO -->
+<!-- D · PLAN DE CARRERA -->
 <section id="ritmo" class="sec alt"><div class="wrap">
-<p class="eyebrow rv">Tu ritmo</p><h2 class="rv">¿A qué ritmo llegas a la meta?</h2>
-<p class="sub rv">Mueve el control para elegir tu tiempo objetivo. El límite del reto es de 7 horas.</p>
-<div class="calc rv"><div><span class="lbl">Tiempo objetivo</span><div class="big" id="ct">7:00<small>H</small></div>
-<input type="range" id="cr" min="240" max="420" step="5" value="420" aria-label="Tiempo objetivo en minutos">
-<div class="row"><div><span class="lbl">Ritmo</span><b id="cp">8:24 /km</b></div><div><span class="lbl">Velocidad</span><b id="cv">7.1 km/h</b></div></div>
-<p class="sub" id="cm" style="margin:0"></p></div>
-<div><span class="lbl">Parciales estimados · ritmo constante</span><ul class="spl" id="cs"></ul></div></div>
+<p class="eyebrow rv">Plan de carrera</p><h2 class="rv">Cómo se reparte el tiempo</h2>
+<p class="sub rv">Cinco bloques de 10 kilómetros. Al terminar cada uno hay 5 minutos de descanso, menos en el último.</p>
+<div class="plan-wrap rv"><table class="plan">
+<thead><tr><th>Tramo</th><th>Distancia acumulada</th><th>Tiempo en movimiento</th><th>Descanso al finalizar</th><th>Tiempo total acumulado</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bloque 1</th><td>10 km</td><td>1 h 20 min (80 min)</td><td>5 min</td><td>1 h 25 min</td></tr>
+<tr><th scope="row">Bloque 2</th><td>20 km</td><td>1 h 20 min (80 min)</td><td>5 min</td><td>2 h 50 min</td></tr>
+<tr><th scope="row">Bloque 3</th><td>30 km</td><td>1 h 20 min (80 min)</td><td>5 min</td><td>4 h 15 min</td></tr>
+<tr><th scope="row">Bloque 4</th><td>40 km</td><td>1 h 20 min (80 min)</td><td>5 min</td><td>5 h 40 min</td></tr>
+<tr><th scope="row">Bloque 5</th><td>50 km (Meta)</td><td>1 h 20 min (80 min)</td><td>0 min (llegada)</td><td>7 h 00 min</td></tr>
+</tbody></table></div>
 <div class="pil">
 <article class="pc rv"><img src="https://images.unsplash.com/photo-1711466093648-1adfe1664678?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>01</em><h3>Preparación física</h3><p>Semanas de kilómetros acumulados antes de pararse en la línea de salida.</p></article>
 <article class="pc rv" style="--d:.07s"><img src="https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"><em>02</em><h3>Resistencia mental</h3><p>Siete horas para sostener el ritmo cuando el cuerpo pide parar.</p></article>
