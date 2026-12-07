@@ -6,7 +6,7 @@ const PTS=[[7.660556, -72.613472, "Punto de control 1"], [7.589222, -72.634083, 
 const DMS=["7°39'38.0\"N 72°36'48.5\"W", "7°35'21.2\"N 72°38'02.7\"W", "7°30'22.1\"N 72°38'07.0\"W", "7°25'44.9\"N 72°37'23.6\"W", "7°22'19.5\"N 72°39'03.3\"W"];
 const REF_GAL=[{"cat": "Entrenamientos", "src": "https://images.unsplash.com/photo-1711466093648-1adfe1664678?auto=format&fit=crop&w=1400&q=70", "alt": "Corredor en un sendero entre árboles"}, {"cat": "Recorrido", "src": "https://images.unsplash.com/photo-1504025468847-0e438279542c?auto=format&fit=crop&w=1400&q=70", "alt": "Corredor en una cresta de montaña"}, {"cat": "Participantes", "src": "https://images.unsplash.com/photo-1760315972424-1637530daead?auto=format&fit=crop&w=1400&q=70", "alt": "Grupo de corredores en una carrera"}, {"cat": "Preparación", "src": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=70", "alt": "Siluetas de corredores al amanecer"}, {"cat": "Recorrido", "src": "https://images.unsplash.com/photo-1712955685153-1b9c8edd071f?auto=format&fit=crop&w=1400&q=70", "alt": "Corredor sobre una colina al atardecer"}, {"cat": "Participantes", "src": "https://images.unsplash.com/photo-1590333748338-d629e4564ad9?auto=format&fit=crop&w=1400&q=70", "alt": "Corredores en una carretera"}];
 const CATS_GAL=['Entrenamientos','Preparación','Participantes','Recorrido','Día del reto'];
-const TIERS=[['oficial','Patrocinadores oficiales',3,'main'],['estrategico','Aliados estratégicos',3,''],['logistico','Apoyos logísticos',3,''],['deportivo','Aliados deportivos',3,'']];
+const TIERS=[['oficial','Patrocinadores',4,'main']];
 
 /* imágenes rotas: fondo oscuro en vez de icono roto */
 addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&!t.closest('.lb')){t.style.display='none';t.parentElement&&t.parentElement.classList.add('noimg')}},true);
@@ -60,10 +60,12 @@ const fin=new Date(+ev+24*36e5),isDay=demo||(now>=ev&&now<fin),after=now>=fin&&!
 function embed(u){if(!u)return'';const m=u.match(/(?:youtu\.be\/|v=|\/live\/|\/embed\/)([\w-]{11})/)||(/^[\w-]{11}$/.test(u)?[0,u]:null);
  if(m)return`https://www.youtube.com/embed/${m[1]}?rel=0`;
  if(/facebook\.com/.test(u))return`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`;return''}
-const src=embed(CONFIG.envivo),vid=$('#vid'),lvb=$('#lvb'),lvt=$('#lvt'),active=!!(src||safeUrl(CONFIG.seguimientoUrl));
+const RUN=(CONFIG.corredores||[]).filter(r=>r&&r.nombre),LIVE=RUN.filter(r=>safeUrl(r.livetrack)),src=embed(CONFIG.envivo),vid=$('#vid'),lvb=$('#lvb'),lvt=$('#lvt'),active=!!(src||safeUrl(CONFIG.seguimientoUrl)||LIVE.length);
 if(src)vid.innerHTML=`<iframe src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Transmisión en vivo RETO50/7"></iframe>`;
 else vid.innerHTML=`<p><b>${isDay?'Día del reto':'27 de diciembre'}</b>La transmisión de RETO50/7 aparecerá aquí el día del evento. Activa las notificaciones en nuestras redes.</p>`;
 if(safeUrl(CONFIG.seguimientoUrl)){$('#lvmap').innerHTML=`<iframe src="${esc(CONFIG.seguimientoUrl)}" title="Mapa de seguimiento" loading="lazy"></iframe>`;$('#lvst').textContent='Activo'}
+if(RUN.length){$('#runners').innerHTML=`<h3 class="rl">Sigue a cada corredor</h3><ul>${RUN.map(r=>{const u=safeUrl(r.livetrack);return`<li><span>${esc(r.nombre)}</span>${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver en vivo ↗</a>`:'<em>Enlace pendiente</em>'}</li>`}).join('')}</ul>`}
+if(LIVE.length){$('.lvside strong').textContent=LIVE.length;$('#lvst').textContent='Activo';if(!safeUrl(CONFIG.seguimientoUrl)){const c=$('#lvmap .chip');c.className='chip';c.innerHTML='<i></i>Enlaces disponibles';$('#lvmap b').textContent='Seguimiento por corredor';$('#lvmap p').textContent='Elige un corredor en la lista de abajo para abrir su seguimiento en vivo. Se abre en otra pestaña.'}}
 if(isDay&&active){lvb.className='chip on rv in';lvt.textContent='En vivo ahora';$('#nlv').classList.add('on')}
 else if(isDay){lvb.className='chip wait rv in';lvt.textContent='Día del reto · seguimiento pendiente de activación'}
 else if(after){lvb.className='chip rv in';lvt.textContent='Evento finalizado'}
@@ -96,7 +98,7 @@ sp.innerHTML=TIERS.map(([k,t,n,c])=>{const L=conf.filter(s=>s.categoria===k&&s.l
  const cards=L.map(s=>{const img=`<img loading="lazy" src="${esc(s.logo)}" alt="${esc(s.nombre)}">`,u=safeUrl(s.url||''),
   rs=[s.instagram?`<a href="https://instagram.com/${esc(s.instagram)}" target="_blank" rel="noopener">@${esc(s.instagram)}</a>`:'',u?`<a href="${esc(u)}" target="_blank" rel="noopener">Sitio web</a>`:''].join('');
   return`<div class="lg">${img}${rs?`<div class="rs">${rs}</div>`:''}</div>`}).join('');
- const free=Array(Math.max(0,(k==='oficial'?3:n)-L.length)).fill('<div class="lg vacio">Espacio disponible</div>').join('');
+ const free=Array(Math.max(3-L.length,(3-L.length%3)%3)).fill('<div class="lg vacio">Espacio disponible</div>').join('');
  return`<div class="tier ${c} rv"><h3>${t}</h3><div class="logos">${cards}${free}</div></div>`}).join('');
 watch(sp);
 

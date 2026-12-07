@@ -203,3 +203,11 @@ footer{border-top:1px solid var(--line);padding:clamp(3rem,7vw,6rem) 0 5rem;back
 .plan tbody th{font:800 1.25rem var(--s);letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
 .plan tr:last-child td,.plan tr:last-child th{border-bottom:0}
 .plan td:last-child{color:var(--acc);font:800 1.25rem var(--s);letter-spacing:.04em}
+
+/* seguimiento por corredor */
+.runners:empty{display:none}.runners{margin-top:2rem}.rl{font-size:1.6rem;margin-bottom:.8rem}
+.runners ul{list-style:none;border:1px solid var(--line)}
+.runners li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line);font:800 1.3rem var(--s);text-transform:uppercase;letter-spacing:.05em}
+.runners li:last-child{border-bottom:0}
+.runners li em{font:800 .75rem var(--m);letter-spacing:.16em;color:var(--mut);font-style:normal;text-transform:uppercase;text-align:right}
+.runners .btn{padding:.6rem 1.1rem;font-size:.85rem;white-space:nowrap}
