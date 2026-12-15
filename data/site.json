@@ -38,6 +38,12 @@
       "categoria": "oficial",
       "logo": "assets/img/patrocinadores/runningmax.jpg",
       "instagram": "runningmaxcucuta"
+    },
+    {
+      "nombre": "Farmanorte",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/farmanorte.jpg",
+      "instagram": "drogueriafarmanorte"
     }
   ],
   "galeria": []
