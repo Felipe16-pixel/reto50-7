@@ -1,0 +1,49 @@
+{
+  "_ayuda": "Archivo de contenido editable. Lo vacío no se muestra. Un futuro panel de administración puede leer y escribir este archivo.",
+  "fecha": "2026-12-27T00:00:00-05:00",
+  "instagram": "",
+  "instagrams": [
+    "felipe_o816",
+    "davidsjimenez",
+    "alejjoves",
+    "deivertorres"
+  ],
+  "whatsapp": "",
+  "correo": "",
+  "envivo": "",
+  "seguimientoUrl": "",
+  "subirFotosUrl": "",
+  "gpx": "",
+  "patrocinadores": [
+    {
+      "nombre": "Valcar · Tienda Infantil & Junior's",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/valcar.jpg",
+      "instagram": "valcarventuraplaza"
+    },
+    {
+      "nombre": "Katherin · Diseñadora",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/katherin.jpg",
+      "instagram": "katherinzanna"
+    },
+    {
+      "nombre": "FITGAT82",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/fitgat82.jpg",
+      "instagram": "fitgat82_"
+    },
+    {
+      "nombre": "Runningmax",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/runningmax.jpg",
+      "instagram": "runningmaxcucuta"
+    },
+    {
+      "nombre": "Farmanorte",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/farmanorte.jpg"
+    }
+  ],
+  "galeria": []
+}
