@@ -107,10 +107,10 @@ const items=(CONFIG.galeria&&CONFIG.galeria.length?CONFIG.galeria:REF_GAL).map(g
 const fil=$('#fil'),gal=$('#gal');let cur='Todas',shown=[];
 fil.innerHTML=['Todas',...CATS_GAL].map(c=>`<button type="button" class="${c==='Todas'?'on':''}" data-c="${c}">${c}</button>`).join('');
 function drawGal(){shown=items.filter(i=>cur==='Todas'||i.cat===cur);
- gal.innerHTML=shown.length?shown.map((g,i)=>`<button class="gi" data-i="${i}" aria-label="Ampliar: ${esc(g.alt)}"><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.alt)}"><span class="tag">${esc(g.cat)}</span>${g.ref?'<span class="tag">Foto de referencia</span>':''}</button>`).join(''):`<div class="gi ph">Fotos oficiales de «${esc(cur)}» próximamente</div>`}
+ gal.innerHTML=shown.length?shown.map((g,i)=>`<button class="gi" data-i="${i}" aria-label="Ampliar: ${esc(g.alt)}"><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.alt)}">${g.texto?`<span class="cap">${esc(g.texto)}</span>`:''}<span class="tag">${esc(g.cat)}</span>${g.ref?'<span class="tag">Foto de referencia</span>':''}</button>`).join(''):`<div class="gi ph">Fotos oficiales de «${esc(cur)}» próximamente</div>`}
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;$$('button',fil).forEach(x=>x.classList.toggle('on',x===b));drawGal()});drawGal();
 const lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);let li=0,last=null;
-function show(i){li=(i+shown.length)%shown.length;lbi.src=shown[li].src;lbi.alt=shown[li].alt;lbp.textContent=`${shown[li].cat} · ${li+1}/${shown.length}`}
+function show(i){li=(i+shown.length)%shown.length;lbi.src=shown[li].src;lbi.alt=shown[li].alt;lbp.textContent=(shown[li].texto?shown[li].texto+' — ':'')+`${shown[li].cat} · ${li+1}/${shown.length}`}
 gal.addEventListener('click',e=>{const b=e.target.closest('.gi[data-i]');if(!b)return;last=b;show(+b.dataset.i);lb.classList.add('open');document.body.style.overflow='hidden';$('.x',lb).focus()});
 const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
 $('.x',lb).onclick=closeLb;$('.pv',lb).onclick=()=>show(li-1);$('.nx',lb).onclick=()=>show(li+1);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
