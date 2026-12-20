@@ -42,7 +42,8 @@
     {
       "nombre": "Farmanorte",
       "categoria": "oficial",
-      "logo": "assets/img/patrocinadores/farmanorte.jpg"
+      "logo": "assets/img/patrocinadores/farmanorte.jpg",
+      "instagram": "drogueriafarmanorte"
     },
     {
       "nombre": "Leidy García · Beauty Concept",
@@ -53,7 +54,8 @@
     {
       "nombre": "EAU Perfumería",
       "categoria": "oficial",
-      "logo": "assets/img/patrocinadores/eau.jpg"
+      "logo": "assets/img/patrocinadores/eau.jpg",
+      "instagram": "perfumeriaeau"
     },
     {
       "nombre": "Intercars · Accesorios para automóviles",
@@ -67,12 +69,16 @@
       "cat": "Participantes",
       "src": "assets/img/galeria/primer-participante.jpg",
       "alt": "Felipe, primer participante del RETO50/7",
-      "texto": "Cada kilómetro tiene una historia. Esta es la suya."
+      "texto": "Cada kilómetro tiene una historia. Esta es la suya.",
+      "nombre": "Felipe",
+      "ig": "felipe_o816"
     },
     {
       "cat": "Participantes",
       "src": "assets/img/galeria/participante-02.jpg",
-      "alt": "Participante del RETO50/7 corriendo con camiseta Runningmax"
+      "alt": "Deiver Torres, participante del RETO50/7",
+      "nombre": "Deiver Torres",
+      "ig": "deivertorres"
     },
     {
       "cat": "Participantes",
