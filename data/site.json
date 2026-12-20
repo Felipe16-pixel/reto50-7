@@ -42,8 +42,7 @@
     {
       "nombre": "Farmanorte",
       "categoria": "oficial",
-      "logo": "assets/img/patrocinadores/farmanorte.jpg",
-      "instagram": "drogueriafarmanorte"
+      "logo": "assets/img/patrocinadores/farmanorte.jpg"
     },
     {
       "nombre": "Leidy García · Beauty Concept",
@@ -57,5 +56,52 @@
       "logo": "assets/img/patrocinadores/eau.jpg"
     }
   ],
-  "galeria": []
+  "galeria": [
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/primer-participante.jpg",
+      "alt": "Felipe, primer participante del RETO50/7",
+      "texto": "Cada kilómetro tiene una historia. Esta es la suya."
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/equipo-01.jpg",
+      "alt": "Equipo RETO50/7 con camisetas Runningmax"
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/equipo-02.jpg",
+      "alt": "Equipo RETO50/7 posando antes de entrenar"
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/equipo-03.jpg",
+      "alt": "Equipo RETO50/7 en la avenida"
+    },
+    {
+      "cat": "Preparación",
+      "src": "assets/img/galeria/equipo-04.jpg",
+      "alt": "Equipo RETO50/7 listo para el entrenamiento"
+    },
+    {
+      "cat": "Entrenamientos",
+      "src": "assets/img/galeria/descanso-01.jpg",
+      "alt": "Descanso del equipo tras un entrenamiento"
+    },
+    {
+      "cat": "Entrenamientos",
+      "src": "assets/img/galeria/descanso-02.jpg",
+      "alt": "Equipo sentado en el andén mirando la ruta"
+    },
+    {
+      "cat": "Preparación",
+      "src": "assets/img/galeria/equipo-05.jpg",
+      "alt": "Tres integrantes del equipo antes de entrenar"
+    },
+    {
+      "cat": "Preparación",
+      "src": "assets/img/galeria/equipo-06.jpg",
+      "alt": "Tres integrantes del equipo en el andén"
+    }
+  ]
 }
