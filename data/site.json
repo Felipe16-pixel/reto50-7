@@ -54,6 +54,12 @@
       "nombre": "EAU Perfumería",
       "categoria": "oficial",
       "logo": "assets/img/patrocinadores/eau.jpg"
+    },
+    {
+      "nombre": "Intercars · Accesorios para automóviles",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/intercars.jpg",
+      "instagram": "intercars_colombia"
     }
   ],
   "galeria": [
@@ -62,6 +68,11 @@
       "src": "assets/img/galeria/primer-participante.jpg",
       "alt": "Felipe, primer participante del RETO50/7",
       "texto": "Cada kilómetro tiene una historia. Esta es la suya."
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/participante-02.jpg",
+      "alt": "Participante del RETO50/7 corriendo con camiseta Runningmax"
     },
     {
       "cat": "Participantes",
