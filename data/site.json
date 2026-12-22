@@ -62,6 +62,12 @@
       "categoria": "oficial",
       "logo": "assets/img/patrocinadores/intercars.jpg",
       "instagram": "intercars_colombia"
+    },
+    {
+      "nombre": "Kaybu",
+      "categoria": "oficial",
+      "logo": "assets/img/patrocinadores/kaybu.jpg",
+      "instagram": "kaybu.co"
     }
   ],
   "galeria": [
@@ -79,6 +85,17 @@
       "alt": "Deiver Torres, participante del RETO50/7",
       "nombre": "Deiver Torres",
       "ig": "deivertorres"
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/participante-03.jpg",
+      "alt": "Leidy, participante del RETO50/7",
+      "nombre": "Leidy"
+    },
+    {
+      "cat": "Participantes",
+      "src": "assets/img/galeria/participante-04.jpg",
+      "alt": "Participante del RETO50/7 con camiseta Runningmax"
     },
     {
       "cat": "Participantes",
